@@ -33,7 +33,7 @@ habit --help
 | Befehl | Wirkung |
 |---|---|
 | `habit add "Sport"` | Gewohnheit anlegen |
-| `habit list` | alle Gewohnheiten anzeigen |
+| `habit list` | alle Gewohnheiten anzeigen, `[x]` heißt heute erledigt |
 | `habit check "Sport"` | heute abhaken |
 | `habit check "Sport" --date 2026-12-10` | einen anderen Tag nachtragen |
 | `habit uncheck "Sport" [--date JJJJ-MM-TT]` | Abhaken zurücknehmen |
@@ -49,13 +49,15 @@ $ habit show
 Letzte 14 Tage (05.12. bis 18.12.), heute rechts
 Sport  ··■■■·■■■■■■■■   aktuell 8, längste 8
 Lesen  ■■■■····■■····   aktuell 0, längste 4
+
+■ erledigt, · offen. Heute erledigt: 1 von 2.
 ```
 
-`■` heißt erledigt, `·` heißt offen. Der älteste Tag steht links, heute rechts.
+`■` heißt erledigt, `·` heißt offen. Der älteste Tag steht links, heute rechts. Kann die Konsole `■` nicht darstellen (z. B. bei umgeleiteter Ausgabe unter Windows), nutzt das Programm `#` und `.`.
 
 **Regel für die Serie:** Sie zählt aufeinanderfolgende Tage bis heute. Ist heute noch nicht abgehakt, zählt sie bis gestern. Fehlt auch gestern, ist sie 0.
 
-Rückgabecodes: 0 Erfolg, 1 fachlicher Fehler (z. B. Name unbekannt), 2 falsche Bedienung, 3 Datei nicht lesbar oder kaputt.
+Rückgabecodes: 0 Erfolg, 1 fachlicher Fehler (z. B. Name unbekannt), 2 falsche Bedienung, 3 Datei nicht lesbar oder kaputt, 130 Abbruch mit Strg+C.
 
 ## Daten
 

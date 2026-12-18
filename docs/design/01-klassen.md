@@ -55,7 +55,7 @@ classDiagram
 | `model.py` | `Habit`, `StreakInfo`, `OverviewRow` als Dataclasses. Funktionen `current_streak(checkins, heute)` und `longest_streak(checkins)` (reine Funktionen ohne Zustand) |
 | `service.py` | `HabitService`, `HabitError`. Prüft Eingaben und ruft Storage auf |
 | `storage.py` | `JsonStorage`, `StorageError`, `default_path()` (Umgebungsvariable `HABIT_FILE`, sonst `~/habits.json`) |
-| `render.py` | `render_list(habits)`, `render_overview(zeilen, heute)` |
+| `render.py` | `render_list(habits, heute=None)`, `render_overview(zeilen, heute, zeichen=None)`, `waehle_zeichen(kodierung)` |
 | `cli.py` | `build_parser()`, `main(argv=None, heute=None) -> int`. Fragt beim Löschen nach j/n |
 
 `heute` wird überall als Parameter übergeben. `main` setzt `date.today()` nur ein, wenn nichts übergeben wurde. Dadurch laufen Tests mit festem Datum.
@@ -67,7 +67,7 @@ classDiagram
 | Name wird getrimmt, 1 bis 50 Zeichen | `add` wirft `HabitError` sonst | REQ-01 |
 | Name ist eindeutig, Groß-/Kleinschreibung egal | Vergleich mit `casefold()` | REQ-01 |
 | Datum nicht in der Zukunft | `check` prüft `datum <= heute`, sonst `HabitError` | REQ-03 |
-| Doppelter Check-in ändert nichts | `check` liefert `False` (neu: `True`), CLI meldet „schon eingetragen“ | REQ-03 |
+| Doppelter Check-in ändert nichts | `check` liefert `False` (neu: `True`), CLI meldet „bereits abgehakt“ | REQ-03 |
 | Rücknahme nur bei vorhandenem Check-in | sonst `HabitError` | REQ-04 |
 | Unbekannte Gewohnheit | jede Operation mit Namen wirft `HabitError` | REQ-02 bis REQ-07 |
 | Löschen entfernt Gewohnheit samt Check-ins | `delete` speichert danach die Datei | REQ-07 |
@@ -82,6 +82,7 @@ Datumsformat auf der Kommandozeile: `JJJJ-MM-TT`. Ein ungültiges Datum wird in 
 | 1 | `HabitError` (fachlicher Fehler, Text auf stderr) |
 | 2 | falsche Bedienung (macht `argparse`) |
 | 3 | `StorageError` (Datei nicht lesbar oder kaputt, Datei bleibt unverändert) |
+| 130 | Abbruch mit Strg+C (beim Löschen bleibt alles unverändert) |
 
 ## 5. Rückverfolgung
 

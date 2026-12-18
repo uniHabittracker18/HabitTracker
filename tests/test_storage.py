@@ -1,4 +1,4 @@
-"""Tests für die JSON-Speicherung (TC-08 bis TC-12, TC-51, TC-52)."""
+"""Tests für die JSON-Speicherung (TC-08 bis TC-12, TC-51, TC-52, TC-61 bis TC-63)."""
 
 import json
 import os
@@ -51,6 +51,33 @@ class StorageTest(unittest.TestCase):
                 self.pfad.write_text(json.dumps(inhalt), encoding="utf-8")
                 with self.assertRaises(StorageError):
                     self.speicher.load()
+
+    def test_tc61_name_oder_checkins_falscher_typ(self):
+        eintrag = {"name": "A", "created": "2026-12-01", "checkins": []}
+        faelle = [
+            dict(eintrag, name=5),
+            dict(eintrag, name="   "),
+            dict(eintrag, checkins="2026-12-01"),
+            dict(eintrag, checkins=[5]),
+        ]
+        for fall in faelle:
+            with self.subTest(fall=fall):
+                self.pfad.write_text(
+                    json.dumps({"version": 1, "habits": [fall]}),
+                    encoding="utf-8")
+                with self.assertRaises(StorageError):
+                    self.speicher.load()
+
+    def test_tc62_temporaere_datei_wird_bei_fehler_entfernt(self):
+        with mock.patch("habit_tracker.storage.os.replace",
+                        side_effect=OSError("voll")):
+            with self.assertRaises(StorageError):
+                self.speicher.save([Habit("Lesen", date(2026, 12, 1))])
+        self.assertEqual(os.listdir(self.ordner.name), [])
+
+    def test_tc63_tilde_im_pfad_wird_aufgeloest(self):
+        with mock.patch.dict(os.environ, {"HABIT_FILE": "~/x.json"}):
+            self.assertNotIn("~", str(default_path()))
 
     def test_tc12_keine_temporaere_datei_uebrig(self):
         self.speicher.save([Habit("Lesen", date(2026, 12, 1))])

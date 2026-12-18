@@ -1,9 +1,11 @@
-"""Tests für die Kommandozeile (TC-31 bis TC-48, TC-53 bis TC-56)."""
+"""Tests für die Kommandozeile (TC-31 bis TC-48, TC-53 bis TC-56, TC-64 bis TC-68)."""
 
 import contextlib
 import io
 import os
 import re
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -11,7 +13,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
-from habit_tracker.cli import main
+from habit_tracker.cli import main, run
 from habit_tracker.model import Habit
 from habit_tracker.storage import JsonStorage
 
@@ -27,10 +29,11 @@ class CliTest(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
 
-    def aufruf(self, *argv, antwort="j"):
+    def aufruf(self, *argv, antwort="j", eingabe=None):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = main(list(argv), heute=HEUTE, eingabe=lambda _: antwort)
+            code = main(list(argv), heute=HEUTE,
+                        eingabe=eingabe or (lambda _: antwort))
         return code, out.getvalue(), err.getvalue()
 
     def test_tc31_anlegen_und_auflisten(self):
@@ -38,7 +41,7 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('"Sport" angelegt', out)
         code, out, _ = self.aufruf("list")
-        self.assertEqual(out.strip(), "- Sport")
+        self.assertEqual(out.strip(), "- [ ] Sport")
 
     def test_tc46_leerer_name_ueber_cli(self):
         code, _, err = self.aufruf("add", "")
@@ -50,7 +53,7 @@ class CliTest(unittest.TestCase):
         self.aufruf("add", "Sport")
         code, _, err = self.aufruf("add", "sport")
         self.assertEqual(code, 1)
-        self.assertIn("gibt es schon", err)
+        self.assertIn("existiert bereits", err)
 
     def test_tc33_abhaken_heute_und_doppelt(self):
         self.aufruf("add", "Sport")
@@ -59,7 +62,7 @@ class CliTest(unittest.TestCase):
         self.assertIn("Aktuelle Serie: 1 Tag.", out)
         code, out, _ = self.aufruf("check", "Sport")
         self.assertEqual(code, 0)
-        self.assertIn("schon abgehakt", out)
+        self.assertIn("bereits abgehakt", out)
 
     def test_tc34_abhaken_mit_datum(self):
         self.aufruf("add", "Sport")
@@ -140,6 +143,63 @@ class CliTest(unittest.TestCase):
                 self.assertEqual(zeile.split("  ")[1].strip()[:laenge],
                                  "·" * laenge)
 
+    def test_tc64_loeschen_bei_eingabeende(self):
+        self.aufruf("add", "Sport")
+
+        def ende(_):
+            raise EOFError
+
+        code, out, _ = self.aufruf("delete", "Sport", eingabe=ende)
+        self.assertEqual(code, 0)
+        self.assertIn("Nichts wurde gelöscht", out)
+        self.assertEqual(len(JsonStorage(self.pfad).load()), 1)
+
+    def test_tc65_abbruch_mit_strg_c(self):
+        self.aufruf("add", "Sport")
+
+        def abbruch(_):
+            raise KeyboardInterrupt
+
+        code, _, err = self.aufruf("delete", "Sport", eingabe=abbruch)
+        self.assertEqual(code, 130)
+        self.assertIn("Abgebrochen", err)
+        self.assertEqual(len(JsonStorage(self.pfad).load()), 1)
+
+    def test_tc66_liste_zeigt_heutigen_stand(self):
+        self.aufruf("add", "Sport")
+        self.aufruf("add", "Lesen")
+        self.aufruf("check", "Sport")
+        _, out, _ = self.aufruf("list")
+        self.assertEqual(out.strip(), "- [x] Sport\n- [ ] Lesen")
+
+    def test_tc67_show_mit_konsole_ohne_unicode(self):
+        wurzel = Path(__file__).resolve().parent.parent
+        env = dict(os.environ, HABIT_FILE=str(self.pfad),
+                   PYTHONPATH=str(wurzel / "src"),
+                   PYTHONIOENCODING="cp1252")
+
+        def start(*argv):
+            return subprocess.run(
+                [sys.executable, "-m", "habit_tracker", *argv],
+                env=env, capture_output=True, text=True, encoding="cp1252",
+            )
+
+        start("add", "Sport")
+        start("check", "Sport")
+        ergebnis = start("show")
+        self.assertEqual(ergebnis.returncode, 0, ergebnis.stderr)
+        self.assertIn("#", ergebnis.stdout)
+        self.assertNotIn("■", ergebnis.stdout)
+
+    def test_tc68_einstieg_run_beendet_mit_code(self):
+        self.aufruf("add", "Sport")
+        with mock.patch.object(sys, "argv", ["habit", "list"]):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                with self.assertRaises(SystemExit) as ende:
+                    run()
+        self.assertEqual(ende.exception.code, 0)
+        self.assertIn("Sport", out.getvalue())
+
     def test_tc40_loeschen_mit_bestaetigung(self):
         self.aufruf("add", "Sport")
         code, out, _ = self.aufruf("delete", "Sport", antwort="j")
@@ -158,7 +218,7 @@ class CliTest(unittest.TestCase):
             with self.subTest(befehl=befehl):
                 code, _, err = self.aufruf(befehl, "Nix")
                 self.assertEqual(code, 1)
-                self.assertIn("gibt es nicht", err)
+                self.assertIn("nicht gefunden", err)
 
     def test_tc43_kaputte_datei(self):
         self.pfad.write_text("{kaputt", encoding="utf-8")

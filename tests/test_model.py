@@ -1,7 +1,7 @@
-"""Tests für die Streak-Berechnung (Testfälle TC-01 bis TC-07)."""
+"""Tests für die Streak-Berechnung (Testfälle TC-01 bis TC-07, TC-60)."""
 
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 from habit_tracker.model import current_streak, longest_streak
 
@@ -41,6 +41,11 @@ class StreakTest(unittest.TestCase):
         c = tage(18)
         self.assertEqual(current_streak(c, HEUTE), 1)
         self.assertEqual(longest_streak(c), 1)
+
+    def test_tc60_kleinstes_datum_ohne_ueberlauf(self):
+        c = {date.min, date.min + timedelta(days=1)}
+        heute = date.min + timedelta(days=2)
+        self.assertEqual(current_streak(c, heute), 2)
 
     def test_tc07_monatsgrenze(self):
         c = {date(2026, 11, 30), date(2026, 12, 1)}
