@@ -17,11 +17,11 @@ sequenceDiagram
         C-->>N: Fehlermeldung, Code 1
     else Check-in schon vorhanden
         S-->>C: False
-        C-->>N: "Schon eingetragen"
+        C-->>N: "Bereits abgehakt", dazu die Streak
     else neuer Check-in
         S->>D: save(habits)
         S-->>C: True
-        C-->>N: "Eingetragen"
+        C-->>N: "Abgehakt", dazu die Streak
     end
 ```
 
@@ -47,9 +47,14 @@ sequenceDiagram
 Beispielausgabe (heute ist der 18.12.):
 
 ```
-Sport     ··■■■·■■■■■■■■   aktuell 8, längste 8
-Lesen     ■■■■····■■····   aktuell 0, längste 4
+Letzte 14 Tage (05.12. bis 18.12.), heute rechts
+Sport  ··■■■·■■■■■■■■   aktuell 8, längste 8
+Lesen  ■■■■····■■····   aktuell 0, längste 4
+
+■ erledigt, · offen. Heute erledigt: 1 von 2.
 ```
+
+Kann die Ausgabe `■` nicht darstellen (z. B. Kodierung cp1252), wählt `render.py` über `waehle_zeichen` die Zeichen `#` und `.`. `habit list` zeigt mit dem heutigen Datum `[x]` für heute erledigt und `[ ]` für offen.
 
 Der älteste der 14 Tage steht links, heute rechts. Mit `habit show --days N` (1 bis 90) zeigt `cli.py` N Tage. Dazu gibt `cli.py` N als zweiten Parameter an `overview(heute, tage)` weiter (CR-01). Die Kopfzeile in `render.py` nennt die Zahl der Tage aus der Länge der Tagesliste. `■` heißt erledigt, `·` heißt offen.
 
@@ -104,12 +109,12 @@ Laufzeit: Die aktuelle Streak läuft einmal über die Serie. Die längste sortie
 ```
 funktion save(habits):
     daten = in JSON umwandeln (Check-ins sortiert, Daten als JJJJ-MM-TT)
-    temp = Datei im selben Ordner, Name ".habits.tmp"
-    temp schreiben und schließen
+    temp = Datei im selben Ordner, Name ".habits.json.tmp"
+    temp schreiben, leeren (flush) und auf den Datenträger sichern (fsync)
     os.replace(temp, Zieldatei)
 ```
 
-Beim Laden gilt: Fehlt die Datei, ist die Liste leer. Ist der Inhalt kein gültiges JSON oder fehlt ein Pflichtfeld, wirft `load` einen `StorageError`. Die CLI bricht dann mit Code 3 ab und speichert nichts.
+Beim Laden gilt: Fehlt die Datei, ist die Liste leer. Ist der Inhalt kein gültiges JSON oder fehlt ein Pflichtfeld, wirft `load` einen `StorageError`. Die CLI bricht dann mit Code 3 ab und speichert nichts. Dasselbe gilt, wenn ein Name kein Text ist oder `checkins` keine Liste ist. Schlägt das Schreiben fehl, wird die temporäre Datei wieder gelöscht.
 
 ## 5. Fehlerbehandlung (Zusammenfassung)
 

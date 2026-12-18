@@ -4,13 +4,14 @@ import argparse
 import sys
 from datetime import date
 
-from .render import render_list, render_overview
+from .render import render_list, render_overview, waehle_zeichen
 from .service import HabitError, HabitService
 from .storage import JsonStorage, StorageError, default_path
 
 EXIT_OK = 0
 EXIT_FACHFEHLER = 1
 EXIT_DATEIFEHLER = 3
+EXIT_ABBRUCH = 130
 
 
 def parse_datum(text):
@@ -84,13 +85,13 @@ def _ausfuehren(args, service, heute, eingabe):
         habit = service.add(args.name, heute)
         print(f'Gewohnheit "{habit.name}" angelegt.')
     elif args.befehl == "list":
-        print(render_list(service.list()))
+        print(render_list(service.list(), heute))
     elif args.befehl == "check":
         datum = args.datum or heute
         if service.check(args.name, datum, heute):
             print(f"{args.name} am {datum.isoformat()} abgehakt.")
         else:
-            print(f"{args.name} ist am {datum.isoformat()} schon abgehakt.")
+            print(f"{args.name} ist am {datum.isoformat()} bereits abgehakt.")
         info = service.streak(args.name, heute)
         print(f"Aktuelle Serie: {_tage(info.current)}.")
     elif args.befehl == "uncheck":
@@ -103,11 +104,16 @@ def _ausfuehren(args, service, heute, eingabe):
         print(f"{args.name}: aktuelle Serie {_tage(info.current)}, "
               f"längste Serie {_tage(info.longest)}.")
     elif args.befehl == "show":
-        print(render_overview(service.overview(heute, args.days), heute))
+        zeichen = waehle_zeichen(getattr(sys.stdout, "encoding", None))
+        print(render_overview(service.overview(heute, args.days), heute,
+                              zeichen))
     elif args.befehl == "delete":
         service.streak(args.name, heute)  # prüft, ob es die Gewohnheit gibt
-        antwort = eingabe(f'"{args.name}" mit allen Check-ins wirklich '
-                          "löschen? (j/n): ")
+        try:
+            antwort = eingabe(f'"{args.name}" mit allen Check-ins wirklich '
+                              "löschen? (j/n): ")
+        except EOFError:
+            antwort = "n"
         if antwort.strip().casefold() in ("j", "ja"):
             service.delete(args.name)
             print(f'Gewohnheit "{args.name}" gelöscht.')
@@ -132,9 +138,17 @@ def main(argv=None, heute=None, eingabe=input):
     except StorageError as fehler:
         print(f"Dateifehler: {fehler}", file=sys.stderr)
         return EXIT_DATEIFEHLER
+    except KeyboardInterrupt:
+        print("\nAbgebrochen.", file=sys.stderr)
+        return EXIT_ABBRUCH
     return EXIT_OK
 
 
 def run():
     """Einstieg für den Befehl `habit`."""
+    for strom in (sys.stdout, sys.stderr):
+        try:
+            strom.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main())

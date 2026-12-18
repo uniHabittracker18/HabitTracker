@@ -73,7 +73,7 @@ Fehler: `StorageError`, wenn die Datei kaputt ist. Die Datei wird dann nicht üb
 
 **I-3 Render** (genutzt von `cli.py`)
 
-`render_list(habits)` und `render_overview(daten, heute)` liefern Text. Dabei steht `■` für erledigt und `·` für offen, links der älteste Tag, rechts heute.
+`render_list(habits, heute)` und `render_overview(daten, heute)` liefern Text. Dabei steht `■` für erledigt und `·` für offen, links der älteste Tag, rechts heute.
 
 ## 4. Datenformat (`habits.json`)
 

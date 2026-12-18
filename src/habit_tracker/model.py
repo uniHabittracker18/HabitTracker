@@ -40,6 +40,8 @@ def current_streak(checkins, heute):
     anzahl = 0
     while tag in checkins:
         anzahl += 1
+        if tag == date.min:
+            break
         tag -= timedelta(days=1)
     return anzahl
 

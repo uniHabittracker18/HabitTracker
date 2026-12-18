@@ -24,7 +24,10 @@ class HabitService:
         for habit in habits:
             if habit.name.casefold() == gesucht:
                 return habit
-        raise HabitError(f'Gewohnheit "{name.strip()}" gibt es nicht.')
+        raise HabitError(
+            f'Gewohnheit "{name.strip()}" nicht gefunden. '
+            "Vorhandene anzeigen mit: habit list"
+        )
 
     def add(self, name, heute):
         """Legt eine Gewohnheit an. Name 1 bis 50 Zeichen, nicht doppelt."""
@@ -37,7 +40,7 @@ class HabitService:
             )
         habits = self.storage.load()
         if any(h.name.casefold() == name.casefold() for h in habits):
-            raise HabitError(f'Die Gewohnheit "{name}" gibt es schon.')
+            raise HabitError(f'Die Gewohnheit "{name}" existiert bereits.')
         habit = Habit(name=name, created=heute)
         habits.append(habit)
         self.storage.save(habits)
@@ -50,7 +53,10 @@ class HabitService:
     def check(self, name, datum, heute):
         """Setzt einen Check-in. True, wenn neu, False, wenn schon vorhanden."""
         if datum > heute:
-            raise HabitError("Ein Datum in der Zukunft ist nicht erlaubt.")
+            raise HabitError(
+                "Ein Datum in der Zukunft ist nicht erlaubt. "
+                "Nutze heute oder einen früheren Tag."
+            )
         habits = self.storage.load()
         habit = self._suchen(habits, name)
         if datum in habit.checkins:

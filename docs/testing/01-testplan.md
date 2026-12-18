@@ -48,6 +48,13 @@ Werkzeuge: `pytest` (führt die `unittest`-Klassen aus), `coverage`, `flake8`. A
 | TC-44 | CLI: ohne Befehl Code 2, `--help` nennt alle Befehle | NFR-02 | test_cli |
 | TC-45 | Daten bleiben nach Neustart erhalten | REQ-08, AK-08.1 | test_cli |
 | TC-53 bis TC-56 | CLI: `show --days`, Standard 14, ungültige Werte, Grenzen 1 und 90 | REQ-10, AK-09.1 bis AK-09.3 | test_cli |
+| TC-57 bis TC-59 | Liste mit heutigem Stand `[x]`, Ersatzzeichen `#` und `.`, Übersicht mit Ersatzzeichen | REQ-02, REQ-06, NFR-06 | test_render |
+| TC-60 | Streak am kleinsten möglichen Datum ohne Überlauf | REQ-05 | test_model |
+| TC-61 bis TC-63 | Datei mit falschem Typ für Name oder Check-ins, temporäre Datei nach Fehler entfernt, `~` im Pfad | NFR-04 | test_storage |
+| TC-64, TC-65 | Löschen bei Eingabeende und bei Strg+C | REQ-07, NFR-02 | test_cli |
+| TC-66 | `habit list` zeigt den heutigen Stand | REQ-02 | test_cli |
+| TC-67 | `habit show` in einer Konsole ohne Unicode (echter Prozess, cp1252) | REQ-06, NFR-06 | test_cli |
+| TC-68 | Einstiegspunkt `run` beendet mit Rückgabecode | NFR-02 | test_cli |
 | TC-47 | 50 Gewohnheiten mit je 1.100 Check-ins, `show` unter 0,5 s | NFR-01 | test_cli |
 | TC-48 | keine Netzwerk-Importe im Quelltext | NFR-03 | test_cli |
 
