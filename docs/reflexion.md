@@ -22,6 +22,10 @@
 - Die Änderungsanforderung vom 13.11. lag dir nicht vor, CR-01 ist selbst gewählt (siehe `docs/change-request.md`).
 - Was du anfangs falsch eingeschätzt hast, zum Beispiel Umfang, Streak-Regel oder Werkzeuge.
 
+## 3a. Welche Artefakte haben mir am meisten geholfen
+
+➜ Nenne die Artefakte, die dir am meisten geholfen haben, und begründe es (zum Beispiel Akzeptanzkriterien als Vorlage für Tests, ADR als Begründung bei Rückfragen, Traceability bei der Änderung CR-01).
+
 ## 4. Was ich über Software Engineering gelernt habe
 
 ➜ Beantworte mit eigenen Worten:

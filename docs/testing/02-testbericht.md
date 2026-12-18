@@ -10,6 +10,8 @@ Lauf vom 18.12.2026 mit Python 3.13 unter Linux.
 
 Alle 56 Tests bestehen (TC-01 bis TC-56).
 
+Die Akzeptanztests AT-01 bis AT-26 stehen in `docs/testing/03-akzeptanztests.md`, samt Systemtest von Hand.
+
 ## 2. Abdeckung (coverage)
 
 | Modul | Anweisungen | nicht abgedeckt | Abdeckung |
