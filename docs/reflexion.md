@@ -4,7 +4,7 @@
 
 Ich habe die Aufgabe am 17.12.2026 begonnen. Abgabe ist am 18.12.2026 um 23:59. Das ganze Projekt ist also an zwei Tagen entstanden und nicht über das Semester verteilt. Alle Commits im Repository tragen das Datum 18.12.2026. Die Tags `v0.1` bis `v0.9` habe ich deshalb nachträglich an den Stand des jeweiligen Meilensteins gesetzt.
 
-Ich bin in dieser Reihenfolge vorgegangen: Anforderungen, Architektur, Feinentwurf, Implementierung mit Tests, Änderungsanforderung, Traceability. Jeden Schritt habe ich zusammen mit Claude erarbeitet und erst danach den nächsten begonnen. Die ersten Issues und Pull Requests habe ich selbst auf GitHub angelegt und gemergt. Spätere hat Claude für mich angelegt, weil es Zugriff auf das Repository hatte. Die Tags habe ich selbst gesetzt.
+Ich bin in dieser Reihenfolge vorgegangen: Anforderungen, Architektur, Feinentwurf, Implementierung mit Tests, Änderungsanforderung, Traceability. Jeden Schritt habe ich zusammen mit Claude erarbeitet und erst danach den nächsten begonnen um möglichst fehlerfrei und geschmeidig ans Ziel zu kommen. Die ersten Issues und Pull Requests habe ich selbst auf GitHub angelegt und gemergt. Spätere hat Claude für mich angelegt, weil es Zugriff auf das Repository hatte. Die Tags habe ich selbst gesetzt.
 
 Beim Abgleich der Tests mit den Akzeptanzkriterien fiel ein Fehler auf: `habit check` gab die Streak nicht aus (Issue #13). Er ist behoben.
 
@@ -41,4 +41,4 @@ Bei einem zweiten Anlauf würde ich früher anfangen und den Stoff über das Sem
 
 ## 6. Umgang mit KI
 
-Siehe `ki-nutzung.md`. Claude hat mir bei allen Artefakten geholfen. Ich habe die Ergebnisse gelesen, das Programm gestartet und die Tests ausgeführt. Die meisten Teile kann ich erklären. Bei einigen, zum Beispiel der Streak-Regel, muss ich noch nacharbeiten.
+Siehe `ki-nutzung.md`. Claude hat mir bei den meisten Artefakten geholfen. Ich habe die Ergebnisse gelesen, das Programm gestartet und die Tests ausgeführt. Die meisten Teile kann ich erklären. Bei einigen, zum Beispiel der Streak-Regel, muss ich noch nacharbeiten.
