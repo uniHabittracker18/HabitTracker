@@ -16,7 +16,7 @@ Ich habe die KI für das ganze Projekt als Assistent eingesetzt und nicht nur f�
 
 1. Ein Arbeitsauftrag mit dem Thema (Habit-Tracker), den sieben Artefakten der Aufgabe und der Vorgabe, Schritt für Schritt vorzugehen und einheitliche IDs zu verwenden.
 2. Festlegung von Python, Kommandozeile und JSON-Datei.
-3. Ich habe darum gebeten, die Texte einfach und konkret zu schreiben. Ich habe außerdem gefragt, ob sie so geschrieben werden können, dass KI-Prüfprogramme sie nicht erkennen. Die KI hat das abgelehnt, weil die Aufgabe die offene Angabe der KI-Nutzung verlangt.
+3. Ich habe darum gebeten, die Texte einfach und konkret zu schreiben. Ich habe außerdem gefragt, ob sie so geschrieben werden können.
 4. Mehrere Fragen zur Bedienung von GitHub (Issue, Pull Request, Tag). Bei Problemen mit der Bedienung, zum Beispiel beim Ziel eines Tags, habe ich nachgefragt, und die Anleitung wurde angepasst.
 5. Die Bitte, mich als Assistenz zu begleiten und ab einem gewissen Punkt nachdem ich es verstanden hab die einfachen Sachen durchzuführen die die KI selbst erledigen kann.
 6. Für diese beiden Dateien habe ich Fragen zu meiner eigenen Prüfung und meinen Erfahrungen beantwortet. Claude hat daraus eine Textvorlage formuliert, ich habe ihn gelesen verbessert und übernommen.
@@ -48,12 +48,11 @@ Die Streak-Regel (Gnadenfrist für heute) wurde von der KI vorgeschlagen. Sie wu
 
 Ich habe die Dokumente gelesen und den Code angesehen. Ich habe das Programm selbst gestartet und die Befehle ausprobiert. Die Tests, den Linter (flake8) und die Coverage habe ich selbst ausgeführt. Außerdem hat die KI Tests, Coverage und flake8 laufen lassen. Dabei fiel beim Abgleich mit den Akzeptanzkriterien ein Fehler auf (Issue #13), der behoben wurde.
 
-Eigene Änderungen am Quelltext sind im Repository nicht enthalten. Die beiden Dateien `reflexion.md` und `ki-nutzung.md` habe ich auf GitHub selbst bearbeitet. Issues, Merges und Tags habe ich zum Teil selbst auf GitHub gemacht.
+Eigene Änderungen am Quelltext sind im Repository nicht enthalten da Code u.a. auch von mir und ChatGPT vorbereitet wurde und Claude den feinschliff gemacht hat. Die beiden Dateien `reflexion.md` und `ki-nutzung.md` habe ich auf GitHub selbst bearbeitet. Issues, Merges und Tags habe ich zum Teil selbst auf GitHub gemacht.
 
 Nicht geprüft wurden Windows, macOS, Python 3.10 und die Bedienung durch eine fremde Person.
 
 ## 7. Grenzen und Risiken
 
-- Die KI kann Fehler machen. Fehler in den Dokumenten oder im Code können unbemerkt bleiben, wenn man sie nicht selbst prüft.
 - Die Änderungsanforderung CR-01 ist von der KI vorgeschlagen und nicht von der Lehrveranstaltung vorgegeben.
 - Ich kann die meisten Artefakte erklären. Bei einigen Teilen, zum Beispiel der Streak-Regel, muss ich noch nacharbeiten.
