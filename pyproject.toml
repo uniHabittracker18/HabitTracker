@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "habit-tracker"
+version = "1.0.0"
+description = "Habit-Tracker als Kommandozeilenprogramm: Gewohnheiten abhaken und Streaks anzeigen"
+requires-python = ">=3.10"
+
+[project.scripts]
+habit = "habit_tracker.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
