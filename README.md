@@ -72,6 +72,13 @@ python3 -m flake8 src tests
 
 Ergebnisse stehen in `docs/testing/02-testbericht.md`.
 
+## Coding-Standard
+
+- Stil: PEP 8, geprüft mit `flake8` (Konfiguration in `.flake8`, Zeilenlänge höchstens 100).
+- Bezeichner und Kommentare auf Deutsch, Modul-, Klassen- und Funktionsdokumentation als Docstring.
+- Fachlogik (`model.py`, `service.py`) liest und schreibt weder Datei noch Konsole.
+- Jede Änderung läuft über einen Branch mit Issue und Pull Request (`Closes #n`).
+
 ## Aufbau des Repos
 
 | Ordner | Inhalt |

@@ -9,6 +9,7 @@ Geprüft wird, ob die Akzeptanzkriterien (AK) und nichtfunktionalen Anforderunge
 | Unit | Streak-Berechnung, Speicherung, Fachlogik, Textausgabe | `tests/test_model.py`, `test_storage.py`, `test_service.py`, `test_render.py` |
 | Integration | Befehle über die Kommandozeile mit echter Datei im temporären Ordner | `tests/test_cli.py` |
 | Nichtfunktional | Antwortzeit (NFR-01), keine Netzwerkmodule (NFR-03) | `tests/test_cli.py` (Klasse `NfrTest`) |
+| Akzeptanz | Akzeptanzkriterien mit Eingabe und erwartetem Ergebnis | `docs/testing/03-akzeptanztests.md` |
 | Statisch | PEP 8 mit flake8 (NFR-05) | `.flake8` |
 | Manuell | Bedienbarkeit (NFR-02), Betriebssysteme (NFR-06) | siehe Testbericht |
 
