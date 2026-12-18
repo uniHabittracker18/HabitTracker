@@ -32,13 +32,11 @@ NFR-05 verlangt mindestens 80 % für die Kernlogik. Erfüllt. Nicht abgedeckt si
 
 | NFR | Ergebnis | Nachweis |
 |---|---|---|
-| NFR-01 Antwortzeit | erfüllt | TC-47 bleibt mit 50 Gewohnheiten und je 550 Check-ins unter 0,5 s |
+| NFR-01 Antwortzeit | erfüllt | TC-47 bleibt mit 50 Gewohnheiten und je 1.100 Check-ins unter 0,5 s |
 | NFR-02 Bedienbarkeit | teilweise | `--help` und Fehlertexte automatisch geprüft (TC-42, TC-44). Der Test mit einer Person, die das Programm nicht kennt, ist **noch nicht durchgeführt** |
 | NFR-03 Nur lokal | erfüllt | TC-48 sucht Netzwerkmodule im Quelltext, keine gefunden |
 | NFR-04 Datenintegrität | erfüllt | TC-10, TC-12, TC-27, TC-43 |
 | NFR-06 Portabilität | teilweise | Nur Linux mit Python 3.13 getestet. Windows, macOS und Python 3.10 sind **nicht geprüft** |
-
-Zu NFR-01: Die Anforderung nennt 1.100 Check-ins je Gewohnheit. Der Test nutzt jeden zweiten Tag über 1.100 Tage, also 550 Einträge je Gewohnheit. Die Anforderung ist damit nur zur Hälfte der Datenmenge belegt. Der Test sollte auf 1.100 Einträge erhöht werden.
 
 ## 5. Gefundene Fehler
 
@@ -50,4 +48,3 @@ Zu NFR-01: Die Anforderung nennt 1.100 Check-ins je Gewohnheit. Der Test nutzt j
 
 - NFR-02 mit einer weiteren Person durchführen und das Ergebnis hier eintragen.
 - NFR-06: Start unter Windows oder macOS und mit Python 3.10 prüfen.
-- TC-47 auf 1.100 Check-ins je Gewohnheit erhöhen.

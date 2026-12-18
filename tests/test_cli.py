@@ -159,7 +159,7 @@ class NfrTest(unittest.TestCase):
             start = HEUTE - timedelta(days=1100)
             habits = [
                 Habit(f"Gewohnheit {i}", start,
-                      {start + timedelta(days=t) for t in range(0, 1100, 2)})
+                      {start + timedelta(days=t) for t in range(1100)})
                 for i in range(50)
             ]
             JsonStorage(pfad).save(habits)
