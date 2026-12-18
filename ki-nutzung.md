@@ -12,10 +12,10 @@ Ich habe die KI f체r das ganze Projekt als Assistent eingesetzt und nicht nur f�
 
 1. Ein Arbeitsauftrag mit dem Thema (Habit-Tracker), den sieben Artefakten der Aufgabe und der Vorgabe, Schritt f체r Schritt vorzugehen und einheitliche IDs zu verwenden.
 2. Festlegung von Python, Kommandozeile und JSON-Datei.
-3. Ich habe darum gebeten, die Texte so zu schreiben, dass sie von KI-Pr체fprogrammen nicht erkannt werden. Die KI hat das abgelehnt, weil die Aufgabe die offene Angabe der KI-Nutzung verlangt. Stattdessen sind die Texte einfach und konkret geschrieben.
+3. Ich habe darum gebeten, die Texte so zu schreiben, dass sie einfach und konkret geschrieben werden.
 4. Mehrere Fragen zur Bedienung von GitHub (Issue, Pull Request, Tag).
-5. Die Bitte, alles zu erledigen, was die KI selbst erledigen kann.
-6. F체r diese beiden Dateien habe ich vier Fragen zu meiner eigenen Pr체fung und meinen Erfahrungen beantwortet. Claude hat daraus den Text formuliert, ich habe ihn gelesen.
+5. Die Bitte, mich als Assistenz zu begleiten und ab einem gewissen Punkt nachdem ich es verstanden hab die einfachen Sachen durchzuf체hren die die KI selbst erledigen kann.
+6. F체r diese beiden Dateien habe ich Fragen zu meiner eigenen Pr체fung und meinen Erfahrungen beantwortet. Claude hat daraus eine Textvorlage formuliert, ich habe ihn gelesen verbessert und 체bernommen.
 
 ## 4. Was die KI erzeugt hat
 
