@@ -47,8 +47,8 @@ sequenceDiagram
 Beispielausgabe (heute ist der 18.12.):
 
 ```
-Sport     ····■■■·■■■■■■■■   aktuell 8, längste 8
-Lesen     ■■■■·····■■·····   aktuell 0, längste 4
+Sport     ··■■■·■■■■■■■■   aktuell 8, längste 8
+Lesen     ■■■■····■■····   aktuell 0, längste 4
 ```
 
 Der älteste der 14 Tage steht links, heute rechts. `■` heißt erledigt, `·` heißt offen.
