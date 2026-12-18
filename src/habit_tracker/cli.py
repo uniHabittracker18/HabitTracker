@@ -23,6 +23,22 @@ def parse_datum(text):
         ) from None
 
 
+MAX_TAGE = 90
+
+
+def parse_tage(text):
+    """Anzahl der angezeigten Tage, erlaubt sind 1 bis 90."""
+    try:
+        anzahl = int(text)
+    except ValueError:
+        anzahl = 0
+    if not 1 <= anzahl <= MAX_TAGE:
+        raise argparse.ArgumentTypeError(
+            f'"{text}" ist nicht erlaubt. Erlaubt sind 1 bis {MAX_TAGE} Tage.'
+        )
+    return anzahl
+
+
 def _tage(anzahl):
     return f"{anzahl} Tag" if anzahl == 1 else f"{anzahl} Tage"
 
@@ -54,7 +70,9 @@ def build_parser():
     streak = befehle.add_parser("streak", help="Serie einer Gewohnheit")
     streak.add_argument("name", help="Name der Gewohnheit")
 
-    befehle.add_parser("show", help="Übersicht der letzten 14 Tage")
+    show = befehle.add_parser("show", help="Übersicht der letzten Tage")
+    show.add_argument("--days", type=parse_tage, default=14, metavar="N",
+                      help=f"Anzahl Tage, 1 bis {MAX_TAGE} (Standard: 14)")
 
     delete = befehle.add_parser("delete", help="Gewohnheit löschen")
     delete.add_argument("name", help="Name der Gewohnheit")
@@ -85,7 +103,7 @@ def _ausfuehren(args, service, heute, eingabe):
         print(f"{args.name}: aktuelle Serie {_tage(info.current)}, "
               f"längste Serie {_tage(info.longest)}.")
     elif args.befehl == "show":
-        print(render_overview(service.overview(heute), heute))
+        print(render_overview(service.overview(heute, args.days), heute))
     elif args.befehl == "delete":
         service.streak(args.name, heute)  # prüft, ob es die Gewohnheit gibt
         antwort = eingabe(f'"{args.name}" mit allen Check-ins wirklich '

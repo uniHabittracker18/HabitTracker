@@ -51,7 +51,7 @@ Sport     ··■■■·■■■■■■■■   aktuell 8, längste 8
 Lesen     ■■■■····■■····   aktuell 0, längste 4
 ```
 
-Der älteste der 14 Tage steht links, heute rechts. `■` heißt erledigt, `·` heißt offen.
+Der älteste der 14 Tage steht links, heute rechts. Mit `habit show --days N` (1 bis 90) zeigt `cli.py` N Tage. Dazu gibt `cli.py` N als zweiten Parameter an `overview(heute, tage)` weiter (CR-01). Die Kopfzeile in `render.py` nennt die Zahl der Tage aus der Länge der Tagesliste. `■` heißt erledigt, `·` heißt offen.
 
 ## 3. Algorithmus Streak
 

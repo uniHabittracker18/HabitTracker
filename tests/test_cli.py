@@ -1,4 +1,4 @@
-"""Tests für die Kommandozeile (TC-31 bis TC-48)."""
+"""Tests für die Kommandozeile (TC-31 bis TC-48, TC-53 bis TC-56)."""
 
 import contextlib
 import io
@@ -108,6 +108,37 @@ class CliTest(unittest.TestCase):
         self.assertIn("Letzte 14 Tage (05.12. bis 18.12.)", out)
         self.assertIn("·············■", out)
         self.assertIn("aktuell 1, längste 1", out)
+
+    def test_tc53_show_mit_days(self):
+        self.aufruf("add", "Lesen")
+        self.aufruf("check", "Lesen")
+        _, out, _ = self.aufruf("show", "--days", "7")
+        self.assertIn("Letzte 7 Tage (12.12. bis 18.12.)", out)
+        self.assertIn("Lesen  ······■   aktuell 1", out)
+
+    def test_tc54_show_standard_bleibt_14(self):
+        self.aufruf("add", "Lesen")
+        _, out, _ = self.aufruf("show")
+        self.assertIn("Letzte 14 Tage", out)
+
+    def test_tc55_show_ungueltige_tage(self):
+        self.aufruf("add", "Lesen")
+        for wert in ("0", "91", "abc", "-3"):
+            with self.subTest(wert=wert):
+                code, out, err = self.aufruf("show", "--days", wert)
+                self.assertEqual(code, 2)
+                self.assertIn("1 bis 90", err)
+                self.assertEqual(out, "")
+
+    def test_tc56_show_grenzen(self):
+        self.aufruf("add", "Lesen")
+        for wert, laenge in (("1", 1), ("90", 90)):
+            with self.subTest(wert=wert):
+                code, out, _ = self.aufruf("show", "--days", wert)
+                self.assertEqual(code, 0)
+                zeile = out.splitlines()[1]
+                self.assertEqual(zeile.split("  ")[1].strip()[:laenge],
+                                 "·" * laenge)
 
     def test_tc40_loeschen_mit_bestaetigung(self):
         self.aufruf("add", "Sport")

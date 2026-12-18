@@ -13,6 +13,7 @@ Kriterien: Nutzen für das Projektziel (Streaks abhaken und visualisieren), Risi
 | REQ-04 | Check-in zurücknehmen | Should | Korrigiert Tippfehler, das Produkt funktioniert aber auch ohne. |
 | REQ-07 | Gewohnheit löschen | Should | Wichtig für Ordnung, kein Kernnutzen. Die JSON-Datei lässt sich notfalls von Hand ändern. |
 | REQ-09 | Erfolgsquote 30 Tage | Could | Schön, aber geringer Zusatznutzen. Nur bei Zeit. |
+| REQ-10 | Anzeigezeitraum einstellbar (CR-01) | Should | Kleiner Aufwand, nutzt die vorhandene Übersicht. Kernfunktion bleibt auch ohne sie nutzbar. |
 | – | Erinnerungen/Benachrichtigungen | Won't | Braucht Hintergrunddienst, sprengt den Umfang. |
 | – | Mehrbenutzer, Cloud-Sync | Won't | Widerspricht dem lokalen, einfachen Ansatz (NFR-03). |
 | – | Grafische Oberfläche | Won't | Aufwand zu hoch, CLI genügt für die Lernziele. |
@@ -39,3 +40,4 @@ Kriterien: Nutzen für das Projektziel (Streaks abhaken und visualisieren), Risi
 | REQ-07 | UC-05 | US-07 |
 | REQ-08 | UC-07 | US-08 |
 | REQ-09 | – | – (Could, bleibt offen) |
+| REQ-10 | UC-04 | US-09 |
