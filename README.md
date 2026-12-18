@@ -39,6 +39,7 @@ habit --help
 | `habit uncheck "Sport" [--date JJJJ-MM-TT]` | Abhaken zurücknehmen |
 | `habit streak "Sport"` | aktuelle und längste Serie |
 | `habit show` | Übersicht der letzten 14 Tage |
+| `habit show --days 30` | Übersicht über 1 bis 90 Tage |
 | `habit delete "Sport"` | löschen, mit Rückfrage (j/n) |
 
 Beispiel:
@@ -81,4 +82,8 @@ Ergebnisse stehen in `docs/testing/02-testbericht.md`.
 | `docs/architecture/` | Architektur und Entscheidungen (ADR) |
 | `docs/design/` | Feinentwurf |
 | `docs/testing/` | Testplan und Testbericht |
+| `docs/change-request.md` | Änderungsanforderung CR-01 mit Auswirkungsanalyse |
+| `docs/traceability.md` | Rückverfolgung von Anforderung bis Test |
+| `docs/reflexion.md` | Reflexion zum Projekt |
+| `ki-nutzung.md` | Offenlegung der KI-Nutzung |
 | `CHANGELOG.md` | Änderungen je Version |

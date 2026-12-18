@@ -5,10 +5,10 @@ Lauf vom 18.12.2026 mit Python 3.13 unter Linux.
 ## 1. Automatische Tests
 
 ```
-52 passed, 17 subtests passed
+56 passed, 23 subtests passed
 ```
 
-Alle 52 Tests bestehen (TC-01 bis TC-52).
+Alle 56 Tests bestehen (TC-01 bis TC-56).
 
 ## 2. Abdeckung (coverage)
 
@@ -18,9 +18,9 @@ Alle 52 Tests bestehen (TC-01 bis TC-52).
 | `service.py` | 60 | 0 | 100 % |
 | `storage.py` | 37 | 0 | 100 % |
 | `render.py` | 20 | 0 | 100 % |
-| `cli.py` | 80 | 1 | 99 % |
+| `cli.py` | 90 | 1 | 99 % |
 | `__main__.py` | 2 | 2 | 0 % |
-| **Gesamt** | 235 | 3 | **99 %** |
+| **Gesamt** | 245 | 3 | **99 %** |
 
 NFR-05 verlangt mindestens 80 % für die Kernlogik. Erfüllt. Nicht abgedeckt sind der Start über `python -m` und eine Zeile in `cli.py` (der Einstiegspunkt `run`). Beides ist reiner Aufruf.
 
@@ -43,6 +43,8 @@ NFR-05 verlangt mindestens 80 % für die Kernlogik. Erfüllt. Nicht abgedeckt si
 | Nr. | Befund | Behebung |
 |---|---|---|
 | 1 | `habit check` gab die Streak nicht aus (AK-03.1). Gefunden beim Abgleich der Tests mit den Akzeptanzkriterien | Issue #13, PR #14, behoben |
+
+Hinweis: Die Tests TC-53 bis TC-56 kamen mit der Änderung CR-01 hinzu (siehe `docs/change-request.md`). Der Lauf oben schließt sie ein.
 
 ## 6. Offene Punkte
 

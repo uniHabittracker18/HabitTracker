@@ -100,7 +100,7 @@ Lesehilfe: Durchgezogene Linie = Assoziation Akteur–Use Case. Gestrichelt = `i
 | Vorbedingungen | Mindestens eine Gewohnheit existiert (sonst Hinweistext). |
 | Nachbedingungen | Keine Datenänderung. |
 | Ablauf | 1. System lädt alle Gewohnheiten. 2. System berechnet pro Gewohnheit die Streaks (UC-03). 3. System zeichnet pro Gewohnheit eine Zeile: `■` = erledigt, `·` = nicht erledigt, älteste Tage links, heute rechts. 4. System gibt die Zeilen mit aktueller und längster Streak aus. |
-| Alternative Abläufe | 1a. Keine Gewohnheiten: Hinweis, wie man eine anlegt. |
+| Alternative Abläufe | 1a. Keine Gewohnheiten: Hinweis, wie man eine anlegt. 1a. Nutzer gibt `--days N` an (1 bis 90): Das System zeigt N statt 14 Tage (CR-01, REQ-10). |
 | Verknüpfte Anforderung | REQ-06 |
 
 ### UC-05 Gewohnheit löschen
@@ -161,6 +161,7 @@ Lesehilfe: Durchgezogene Linie = Assoziation Akteur–Use Case. Gestrichelt = `i
 | REQ-07 | Das System sollte eine Gewohnheit samt Historie nach Bestätigung löschen können. |
 | REQ-08 | Das System muss alle Daten dauerhaft in einer lokalen JSON-Datei speichern. |
 | REQ-09 | Das System könnte die Erfolgsquote der letzten 30 Tage je Gewohnheit anzeigen. |
+| REQ-10 | Das System sollte in `habit show` die Anzahl der angezeigten Tage einstellbar machen (1 bis 90, Standard 14). Hinzugekommen durch CR-01. |
 
 ## 5. User Stories mit Akzeptanzkriterien
 
@@ -212,3 +213,9 @@ Als Nutzer möchte ich eine Gewohnheit löschen, um die Liste aufgeräumt zu hal
 Als Nutzer möchte ich, dass meine Daten nach dem Beenden erhalten bleiben, um nicht jedes Mal neu anzufangen.
 - AK-08.1: Gegeben „Lesen“ wurde angelegt und abgehakt, wenn das Programm neu gestartet wird, dann sind Gewohnheit und Check-in noch vorhanden.
 - AK-08.2: Gegeben die Datendatei ist kein gültiges JSON, wenn ein Befehl läuft, dann Fehlermeldung und die Datei bleibt unverändert.
+
+**US-09 (REQ-10, UC-04, CR-01)**
+Als Nutzer möchte ich in der Übersicht mehr oder weniger als 14 Tage sehen, um kurze und lange Zeiträume vergleichen zu können.
+- AK-09.1: Gegeben „Lesen“ mit Check-in heute, wenn `habit show --days 7`, dann zeigt die Zeile 7 Zeichen, das letzte ist `■`, und die Kopfzeile nennt 7 Tage.
+- AK-09.2: Wenn `habit show` ohne Option, dann bleibt es bei 14 Tagen.
+- AK-09.3: Wenn `habit show --days 0`, `--days 91` oder `--days abc`, dann Fehlermeldung mit dem erlaubten Bereich und keine Ausgabe der Übersicht.

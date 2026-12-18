@@ -46,6 +46,7 @@ Werkzeuge: `pytest` (führt die `unittest`-Klassen aus), `coverage`, `flake8`. A
 | TC-43 | CLI: kaputte Datei, Code 3, Datei unverändert | NFR-04, AK-08.2 | test_cli |
 | TC-44 | CLI: ohne Befehl Code 2, `--help` nennt alle Befehle | NFR-02 | test_cli |
 | TC-45 | Daten bleiben nach Neustart erhalten | REQ-08, AK-08.1 | test_cli |
+| TC-53 bis TC-56 | CLI: `show --days`, Standard 14, ungültige Werte, Grenzen 1 und 90 | REQ-10, AK-09.1 bis AK-09.3 | test_cli |
 | TC-47 | 50 Gewohnheiten mit je 1.100 Check-ins, `show` unter 0,5 s | NFR-01 | test_cli |
 | TC-48 | keine Netzwerk-Importe im Quelltext | NFR-03 | test_cli |
 
