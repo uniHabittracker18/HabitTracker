@@ -1,4 +1,4 @@
-"""Tests für die Kommandozeile (TC-31 bis TC-45) und die NFR-Prüfungen."""
+"""Tests für die Kommandozeile (TC-31 bis TC-48)."""
 
 import contextlib
 import io
@@ -40,6 +40,12 @@ class CliTest(unittest.TestCase):
         code, out, _ = self.aufruf("list")
         self.assertEqual(out.strip(), "- Sport")
 
+    def test_tc46_leerer_name_ueber_cli(self):
+        code, _, err = self.aufruf("add", "")
+        self.assertEqual(code, 1)
+        self.assertIn("nicht leer", err)
+        self.assertEqual(JsonStorage(self.pfad).load(), [])
+
     def test_tc32_doppelter_name(self):
         self.aufruf("add", "Sport")
         code, _, err = self.aufruf("add", "sport")
@@ -50,6 +56,7 @@ class CliTest(unittest.TestCase):
         self.aufruf("add", "Sport")
         code, out, _ = self.aufruf("check", "Sport")
         self.assertIn("2026-12-18 abgehakt", out)
+        self.assertIn("Aktuelle Serie: 1 Tag.", out)
         code, out, _ = self.aufruf("check", "Sport")
         self.assertEqual(code, 0)
         self.assertIn("schon abgehakt", out)
@@ -62,9 +69,11 @@ class CliTest(unittest.TestCase):
 
     def test_tc35_ungueltiges_datum(self):
         self.aufruf("add", "Sport")
-        code, _, err = self.aufruf("check", "Sport", "--date", "morgen")
-        self.assertEqual(code, 2)
-        self.assertIn("JJJJ-MM-TT", err)
+        for text in ("morgen", "2026-13-45"):
+            with self.subTest(text=text):
+                code, _, err = self.aufruf("check", "Sport", "--date", text)
+                self.assertEqual(code, 2)
+                self.assertIn("JJJJ-MM-TT", err)
 
     def test_tc36_datum_in_der_zukunft(self):
         self.aufruf("add", "Sport")
@@ -144,7 +153,7 @@ class CliTest(unittest.TestCase):
 
 
 class NfrTest(unittest.TestCase):
-    def test_nfr01_antwortzeit_bei_grosser_datenmenge(self):
+    def test_tc47_nfr01_antwortzeit_bei_grosser_datenmenge(self):
         with tempfile.TemporaryDirectory() as ordner:
             pfad = Path(ordner) / "habits.json"
             start = HEUTE - timedelta(days=1100)
@@ -162,7 +171,7 @@ class NfrTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertLess(dauer, 0.5)
 
-    def test_nfr03_keine_netzwerkmodule(self):
+    def test_tc48_nfr03_keine_netzwerkmodule(self):
         quellen = Path(__file__).resolve().parent.parent / "src"
         muster = re.compile(
             r"^\s*(import|from)\s+(socket|http|urllib|requests|ftplib|smtplib)",
