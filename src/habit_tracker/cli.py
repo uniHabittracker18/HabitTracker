@@ -73,6 +73,8 @@ def _ausfuehren(args, service, heute, eingabe):
             print(f"{args.name} am {datum.isoformat()} abgehakt.")
         else:
             print(f"{args.name} ist am {datum.isoformat()} schon abgehakt.")
+        info = service.streak(args.name, heute)
+        print(f"Aktuelle Serie: {_tage(info.current)}.")
     elif args.befehl == "uncheck":
         datum = args.datum or heute
         service.uncheck(args.name, datum)

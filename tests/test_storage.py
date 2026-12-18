@@ -1,4 +1,4 @@
-"""Tests für die JSON-Speicherung (TC-08 bis TC-12)."""
+"""Tests für die JSON-Speicherung (TC-08 bis TC-12, TC-51, TC-52)."""
 
 import json
 import os
@@ -56,13 +56,13 @@ class StorageTest(unittest.TestCase):
         self.speicher.save([Habit("Lesen", date(2026, 12, 1))])
         self.assertEqual(os.listdir(self.ordner.name), ["habits.json"])
 
-    def test_schreibfehler_wird_zu_storage_error(self):
+    def test_tc51_schreibfehler_wird_zu_storage_error(self):
         with mock.patch("habit_tracker.storage.os.replace",
                         side_effect=OSError("voll")):
             with self.assertRaises(StorageError):
                 self.speicher.save([])
 
-    def test_default_path(self):
+    def test_tc52_default_path(self):
         with mock.patch.dict(os.environ, {"HABIT_FILE": "/tmp/x.json"}):
             self.assertEqual(default_path(), Path("/tmp/x.json"))
         with mock.patch.dict(os.environ, {}, clear=True):

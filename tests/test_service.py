@@ -1,4 +1,4 @@
-"""Tests für HabitService (TC-13 bis TC-27) mit Speicher im Arbeitsspeicher."""
+"""Tests für HabitService (TC-13 bis TC-27, TC-49, TC-50) mit Speicher im Arbeitsspeicher."""
 
 import copy
 import unittest
@@ -99,6 +99,18 @@ class ServiceTest(unittest.TestCase):
         self.service.uncheck("Sport", date(2026, 12, 16))
         info = self.service.streak("Sport", HEUTE)
         self.assertEqual((info.current, info.longest), (1, 1))
+
+    def test_tc49_serie_vor_drei_tagen_ist_beendet(self):
+        self.service.add("Sport", HEUTE)
+        self.service.check("Sport", date(2026, 12, 15), HEUTE)
+        self.assertEqual(self.service.streak("Sport", HEUTE).current, 0)
+
+    def test_tc50_laengste_serie_aus_alter_serie(self):
+        self.service.add("Sport", HEUTE)
+        for tag in (5, 6, 7, 8, 9, 16, 17):
+            self.service.check("Sport", date(2026, 12, tag), HEUTE)
+        info = self.service.streak("Sport", HEUTE)
+        self.assertEqual((info.current, info.longest), (2, 5))
 
     def test_tc25_uebersicht_14_tage(self):
         self.service.add("Sport", HEUTE)
